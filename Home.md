@@ -10,7 +10,7 @@ If you want to you can use `logrotate` on this (and get compression).  It's not 
 
 Go to `/etc/logrotate.d` and make a file `probemon` with something like the following:
 
-    /var/log/probemon.log {
+    /var/log/probemon/probemon.log {
       rotate 60
       daily
       dateext
@@ -19,9 +19,15 @@ Go to `/etc/logrotate.d` and make a file `probemon` with something like the foll
       notifempty
     }
 
+And do
+
+    # mkdir /var/log/probemon
+
+Why not make life easy?  This is because if you call it probemon the init.d scripts (using the method below) will clobber things. There's many ways around ... from naming it something different to editing the scripts manually ... but this is a really easy thing to do.
+
 # Starting on boot
 
-Now to start it on boot, don't worry about writing your own init.d, that's a pain. Use [this tool](https://gist.github.com/naholyr/4275302) which makes life easy.
+Now to start it on boot, don't worry about writing your own `init.d`, that's a pain. Use [this tool](https://gist.github.com/naholyr/4275302) which makes life easy.
 
 In my case I go to the source directory and added this script, which I call `startup.sh`
 
