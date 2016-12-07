@@ -46,3 +46,15 @@ It will error out a bunch of things and make things look terrible ... don't worr
     # update-rc.d probemon defaults
 
 Now we have a minimal thing going for us. Really? really. 
+
+## extra pi
+On the raspberry pi you should make sure you are in monitor mode first. The full startup script for me is as follows:
+
+    #!/bin/sh
+    dev=wlan1
+    cd /var/log
+    service ifplugd stop
+    ifconfig $dev down
+    iwconfig $dev mode monitor
+    ifconfig $dev up
+    exec /home/pi/probemon/probemon.py -i $dev
