@@ -6,7 +6,7 @@ By default you won't see anything on the screen and it will drop things into a f
 
 # Configuring
 
-If you want to you can use `logrotate` on this.  It's not very hard, I swear.
+If you want to you can use `logrotate` on this (and get compression).  It's not very hard, I swear.
 
 Go to `/etc/logrotate.d` and make a file `probemon` with something like the following:
 
